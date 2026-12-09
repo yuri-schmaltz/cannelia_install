@@ -19,9 +19,28 @@ fn updates_count() {
 
 #[test]
 fn settings_roundtrip() {
+    let unique = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_nanos();
+    let temp_config = std::env::temp_dir().join(format!(
+        "cannelia-install-test-{}-{}",
+        std::process::id(),
+        unique
+    ));
+    let prev_xdg = std::env::var_os("XDG_CONFIG_HOME");
+    std::env::set_var("XDG_CONFIG_HOME", &temp_config);
+
     let s = backend::Settings::default();
     backend::save_settings(&s);
     let loaded = backend::load_settings();
+
+    match prev_xdg {
+        Some(val) => std::env::set_var("XDG_CONFIG_HOME", val),
+        None => std::env::remove_var("XDG_CONFIG_HOME"),
+    }
+    let _ = std::fs::remove_dir_all(&temp_config);
+
     assert_eq!(loaded.confirm_batch_action, s.confirm_batch_action);
 }
 

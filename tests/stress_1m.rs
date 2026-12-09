@@ -1,6 +1,6 @@
 use cannelia_install::backend::{
-    apt_inventory, assert_safe_apt_removal, is_flatpak, load_catalog, load_settings,
-    run_install, run_launch, run_uninstall, CatalogApp, Settings,
+    apt_inventory, assert_safe_apt_removal, is_flatpak, load_catalog, load_settings, run_install,
+    run_launch, run_uninstall, CatalogApp, Settings,
 };
 use cannelia_install::web_server::{create_router, OperationItem};
 use std::collections::HashSet;
@@ -203,20 +203,17 @@ fn exhaustive_1_million_interactions_and_security() {
     // -------------------------------------------------------------------------
     let b2_start = Instant::now();
     let (installed_pkgs, protections) = apt_inventory();
-    assert!(!installed_pkgs.is_empty(), "APT inventory should not be empty");
-    assert!(!protections.is_empty(), "System protections map should not be empty");
+    assert!(
+        !installed_pkgs.is_empty(),
+        "APT inventory should not be empty"
+    );
+    assert!(
+        !protections.is_empty(),
+        "System protections map should not be empty"
+    );
 
     let critical_pkgs = [
-        "libc6",
-        "dpkg",
-        "apt",
-        "systemd",
-        "init",
-        "lightdm",
-        "xorg",
-        "muffin",
-        "cinnamon",
-        "sudo",
+        "libc6", "dpkg", "apt", "systemd", "init", "lightdm", "xorg", "muffin", "cinnamon", "sudo",
     ];
 
     // Real assert_safe_apt_removal checks on each critical package & mixed batches
@@ -257,25 +254,8 @@ fn exhaustive_1_million_interactions_and_security() {
     assert!(!catalog.is_empty(), "Catalog must not be empty");
 
     let queries = [
-        "blender",
-        "gimp",
-        "vlc",
-        "firefox",
-        "code",
-        "editor",
-        "audio",
-        "video",
-        "game",
-        "office",
-        "git",
-        "python",
-        "flatpak",
-        "inkscape",
-        "obs",
-        "steam",
-        "browser",
-        "terminal",
-        "music",
+        "blender", "gimp", "vlc", "firefox", "code", "editor", "audio", "video", "game", "office",
+        "git", "python", "flatpak", "inkscape", "obs", "steam", "browser", "terminal", "music",
         "photo",
     ];
     let categories: Vec<String> = catalog
